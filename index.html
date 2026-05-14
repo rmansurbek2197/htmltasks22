@@ -1,0 +1,124 @@
+<html>
+<head>
+	<title>Crypto Trading Dashboard</title>
+	<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+</head>
+<body>
+	<div class="container">
+		<h1>Crypto Trading Dashboard</h1>
+		<div class="row">
+			<div class="col-md-6">
+				<h2>Buy/Sell Orders</h2>
+				<table class="table table-striped">
+					<thead>
+						<tr>
+							<th>Symbol</th>
+							<th>Side</th>
+							<th>Quantity</th>
+							<th>Price</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>BTC/USDT</td>
+							<td>Buy</td>
+							<td>0.1</td>
+							<td>35000</td>
+						</tr>
+						<tr>
+							<td>ETH/USDT</td>
+							<td>Sell</td>
+							<td>1.0</td>
+							<td>2500</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<div class="col-md-6">
+				<h2>Market Data</h2>
+				<table class="table table-striped">
+					<thead>
+						<tr>
+							<th>Symbol</th>
+							<th>Price</th>
+							<th>Change</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>BTC/USDT</td>
+							<td>35000</td>
+							<td>1.2%</td>
+						</tr>
+						<tr>
+							<td>ETH/USDT</td>
+							<td>2500</td>
+							<td>0.5%</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+		<div class="row">
+			<div class="col-md-12">
+				<h2>Order Form</h2>
+				<form>
+					<div class="form-group">
+						<label for="symbol">Symbol:</label>
+						<select id="symbol" name="symbol">
+							<option value="BTC/USDT">BTC/USDT</option>
+							<option value="ETH/USDT">ETH/USDT</option>
+						</select>
+					</div>
+					<div class="form-group">
+						<label for="side">Side:</label>
+						<select id="side" name="side">
+							<option value="Buy">Buy</option>
+							<option value="Sell">Sell</option>
+						</select>
+					</div>
+					<div class="form-group">
+						<label for="quantity">Quantity:</label>
+						<input type="number" id="quantity" name="quantity">
+					</div>
+					<div class="form-group">
+						<label for="price">Price:</label>
+						<input type="number" id="price" name="price">
+					</div>
+					<button type="submit" class="btn btn-primary">Submit Order</button>
+				</form>
+			</div>
+		</div>
+		<div class="row">
+			<div class="col-md-12">
+				<h2>Chart</h2>
+				<canvas id="chart" width="400" height="200"></canvas>
+			</div>
+		</div>
+	</div>
+	<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+	<script>
+		var ctx = document.getElementById('chart').getContext('2d');
+		var chart = new Chart(ctx, {
+			type: 'line',
+			data: {
+				labels: ['January', 'February', 'March', 'April', 'May'],
+				datasets: [{
+					label: 'BTC/USDT',
+					data: [100, 120, 140, 160, 180],
+					backgroundColor: 'rgba(255, 99, 132, 0.2)',
+					borderColor: 'rgba(255, 99, 132, 1)',
+					borderWidth: 1
+				}]
+			},
+			options: {
+				scales: {
+					y: {
+						beginAtZero: true
+					}
+				}
+			}
+		});
+	</script>
+</body>
+</html>
